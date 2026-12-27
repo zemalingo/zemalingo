@@ -2,30 +2,37 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#58b947">
-<title>ZEMALINGO - Leer Tigrinya</title>
+<title>ZEMALINGO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4faef;color:#29452b;font-family:Arial,sans-serif}
-header{background:#58b947;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
-.logo{font-size:23px}
-.stats{display:flex;gap:12px}
-main{max-width:650px;margin:auto;padding:20px}
-.card{background:white;border:2px solid #e0ecd9;border-radius:20px;padding:20px;margin:18px 0;box-shadow:0 3px 0 #dce8d5}
+body{margin:0;background:#f4faef;color:#29442b;font-family:Arial,sans-serif}
+header{background:#58b947;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900}
+.stats{font-weight:bold;display:flex;gap:12px}
+main{max-width:680px;margin:auto;padding:16px}
+.page{display:none}.page.active{display:block}
+.card{background:white;border:2px solid #e1ecd9;border-radius:22px;padding:20px;margin:15px 0;box-shadow:0 4px 0 #e1ecd9}
+.hero{text-align:center;padding:25px 10px}
+.lion{font-size:82px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 h1,h2{text-align:center}
-.mascot{text-align:center;font-size:76px}
-button{border:0;border-radius:14px;background:#58b947;color:white;font-size:17px;font-weight:bold;padding:14px 20px;cursor:pointer;width:100%;margin:7px 0;box-shadow:0 4px 0 #39852d}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #39852d}
-button.option{background:white;color:#29452b;border:2px solid #dce8d5;box-shadow:none}
-button.option:hover{background:#eff9e9}
-.small{color:#71836d;text-align:center}
-.progress{height:12px;background:#e2ebdd;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#58b947;width:0%}
-.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.lesson button{width:auto;min-width:100px}
-.hidden{display:none}
-#feedback{text-align:center;font-weight:bold;min-height:28px}
+p{text-align:center;line-height:1.5}
+button{border:0;border-radius:15px;padding:15px;background:#58b947;color:white;font-size:16px;font-weight:bold;width:100%;margin:7px 0;cursor:pointer;box-shadow:0 4px 0 #39852d}
+button:active{transform:translateY(3px);box-shadow:none}
+.secondary{background:#fff;color:#29442b;border:2px solid #dce8d5;box-shadow:none}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:sticky;bottom:0;background:#f4faef;padding:10px 0}
+.nav button{font-size:13px;padding:12px 4px}
+.small{color:#71836d;font-size:14px}
+.progress{height:13px;background:#e3ecde;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:#58b947;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.letter{background:#eff8e9;border:2px solid #d7e9ce;border-radius:13px;padding:12px 2px;text-align:center;cursor:pointer}
+.letter strong{display:block;font-size:27px;color:#39852d}
+.letter span{font-size:12px}
+.hidden{display:none!important}
+#feedback{font-weight:bold;min-height:25px}
 </style>
 </head>
 <body>
@@ -33,138 +40,193 @@ button.option:hover{background:#eff9e9}
  <div class="logo">🦁 ZEMALINGO</div>
  <div class="stats">
   <span>⭐ <span id="xp">0</span></span>
-  <span>❤️ <span id="hearts">5</span></span>
+  <span>❤️ 5</span>
  </div>
 </header>
 
 <main>
-<section id="home">
- <div class="card">
-  <div class="mascot">🦁</div>
+<section id="home" class="page active">
+ <div class="card hero">
+  <div class="lion">🦁</div>
   <h1>Welkom bij ZEMALINGO!</h1>
-  <p class="small">Leer elke dag een beetje Tigrinya.</p>
-  <button onclick="showCourse()">START MET LEREN</button>
+  <p>Leer Tigrinya, stap voor stap.</p>
+  <button onclick="showPage('course')">📚 START MET LEREN</button>
+  <button class="secondary" onclick="showPage('alphabet')">🔤 LEER HET ALFABET</button>
  </div>
  <div class="card">
   <h2>Jouw vooruitgang</h2>
-  <div class="progress"><div id="homeProgress"></div></div>
-  <p class="small" id="progressText">0 lessen voltooid</p>
+  <div class="progress"><div id="homeBar"></div></div>
+  <p id="progressText">0 lessen voltooid</p>
+ </div>
+ <div class="card">
+  <h2>🌟 Elke dag een beetje beter!</h2>
+  <p>Oefen woorden, luister en leer nieuwe letters.</p>
  </div>
 </section>
 
-<section id="course" class="hidden">
- <h1>🌿 Jouw leerpad</h1>
+<section id="course" class="page">
+ <h1>📚 Tigrinya leren</h1>
  <p class="small">Voltooi lessen om verder te gaan.</p>
  <div id="units"></div>
- <button onclick="goHome()">TERUG</button>
 </section>
 
-<section id="lesson" class="hidden">
- <div class="lesson">
-  <button onclick="showCourse()">✕ Stop</button>
-  <span id="questionNumber">1 / 10</span>
- </div>
- <div class="progress"><div id="lessonProgress"></div></div>
+<section id="alphabet" class="page">
  <div class="card">
-  <div class="mascot">🦁</div>
+  <h1>🔤 Tigrinya-alfabet</h1>
+  <p>Ontdek de Ge'ez-letters. Tik op een letter om ze te bekijken.</p>
+  <div class="grid" id="letters"></div>
+  <div class="card">
+   <h2 id="letterBig">ሀ</h2>
+   <p id="letterInfo">Kies een letter om te leren.</p>
+  </div>
+ </div>
+</section>
+
+<section id="exercise" class="page">
+ <div class="card">
+  <p id="questionNo">Vraag 1 / 10</p>
+  <div class="progress"><div id="lessonBar"></div></div>
+  <div class="lion">🦁</div>
   <h2 id="question">Wat betekent Selam?</h2>
   <div id="answers"></div>
   <p id="feedback"></p>
-  <button id="nextButton" class="hidden" onclick="nextQuestion()">VERDER</button>
+  <button id="next" class="hidden" onclick="nextQuestion()">VERDER</button>
+  <button class="secondary" onclick="showPage('course')">STOP LES</button>
  </div>
 </section>
 
-<section id="result" class="hidden">
- <div class="card">
-  <div class="mascot">🦁🎉</div>
+<section id="result" class="page">
+ <div class="card hero">
+  <div class="lion">🦁🎉</div>
   <h1>Les voltooid!</h1>
-  <p class="small" id="resultText"></p>
-  <button onclick="showCourse()">VERDER LEREN</button>
+  <p id="resultText"></p>
+  <button onclick="showPage('course')">VERDER LEREN</button>
  </div>
 </section>
+
+<section id="rewards" class="page">
+ <div class="card">
+  <h1>🏆 Beloningen</h1>
+  <h2>⭐ <span id="rewardXP">0</span> XP</h2>
+  <p>Blijf oefenen om meer beloningen te verdienen!</p>
+  <p>🥉 Eerste les: voltooi je eerste les.</p>
+  <p>🌱 Doorzetter: voltooi vijf lessen.</p>
+ </div>
+</section>
+
+<div class="nav">
+ <button onclick="showPage('home')">🏠 Home</button>
+ <button onclick="showPage('course')">📚 Leren</button>
+ <button onclick="showPage('alphabet')">🔤 Alfabet</button>
+ <button onclick="showPage('rewards')">🏆 Prijzen</button>
+</div>
 </main>
 
 <script>
-const words=[
- {t:"Selam",g:"ሰላም",nl:"Hallo",options:["Hallo","Water","Huis"]},
- {t:"Mai",g:"ማይ",nl:"Water",options:["Koffie","Water","Moeder"]},
- {t:"Bet",g:"ቤት",nl:"Huis",options:["Vader","Hallo","Huis"]},
- {t:"Buna",g:"ቡን",nl:"Koffie",options:["Koffie","Ja","Water"]},
- {t:"Ab",g:"ኣቦ",nl:"Vader",options:["Moeder","Vader","Huis"]},
- {t:"Ade",g:"ኣደ",nl:"Moeder",options:["Moeder","Dank je","Hallo"]},
- {t:"Dehan",g:"ደሓን",nl:"Goed",options:["Water","Goed","Koffie"]},
- {t:"Yekenyeley",g:"የቐንየለይ",nl:"Dank je",options:["Ja","Dank je","Huis"]},
- {t:"Kemey",g:"ከመይ",nl:"Hoe",options:["Hoe","Vader","Goed"]},
- {t:"Ewe",g:"እወ",nl:"Ja",options:["Nee","Hallo","Ja"]}
+const vocabulary=[
+ {word:"Selam",script:"ሰላም",meaning:"Hallo",options:["Hallo","Water","Huis"]},
+ {word:"Mai",script:"ማይ",meaning:"Water",options:["Koffie","Water","Moeder"]},
+ {word:"Bet",script:"ቤት",meaning:"Huis",options:["Huis","Vader","Hallo"]},
+ {word:"Buna",script:"ቡን",meaning:"Koffie",options:["Water","Koffie","Ja"]},
+ {word:"Ab",script:"ኣቦ",meaning:"Vader",options:["Moeder","Vader","Goed"]},
+ {word:"Ade",script:"ኣደ",meaning:"Moeder",options:["Moeder","Dank je","Huis"]},
+ {word:"Dehan",script:"ደሓን",meaning:"Goed",options:["Goed","Water","Koffie"]},
+ {word:"Yekenyeley",script:"የቐንየለይ",meaning:"Dank je",options:["Hallo","Dank je","Ja"]},
+ {word:"Kemey",script:"ከመይ",meaning:"Hoe",options:["Hoe","Vader","Huis"]},
+ {word:"Ewe",script:"እወ",meaning:"Ja",options:["Nee","Hallo","Ja"]}
+];
+
+const alphabet=[
+ ["ሀ","ha"],["ሁ","hu"],["ሂ","hi"],["ሃ","haa"],
+ ["ሄ","he"],["ህ","hə"],["ሆ","ho"],
+ ["ለ","le"],["ሉ","lu"],["ሊ","li"],["ላ","la"],
+ ["ሌ","lee"],["ል","lə"],["ሎ","lo"],
+ ["መ","me"],["ሙ","mu"],["ሚ","mi"],["ማ","ma"],
+ ["ሜ","mee"],["ም","mə"],["ሞ","mo"],
+ ["ሰ","se"],["ሱ","su"],["ሲ","si"],["ሳ","sa"],
+ ["ሴ","see"],["ስ","sə"],["ሶ","so"],
+ ["ቀ","qe"],["ቁ","qu"],["ቂ","qi"],["ቃ","qa"],
+ ["ተ","te"],["ቱ","tu"],["ቲ","ti"],["ታ","ta"],
+ ["ነ","ne"],["ኑ","nu"],["ኒ","ni"],["ና","na"]
 ];
 
 let xp=Number(localStorage.getItem("zemaXP")||0);
 let completed=Number(localStorage.getItem("zemaDone")||0);
-let currentLesson=0,questionIndex=0,score=0,answered=false;
+let lesson=1,index=0,score=0,answered=false;
 
-function updateStats(){
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ update();
+}
+function update(){
  document.getElementById("xp").textContent=xp;
- document.getElementById("homeProgress").style.width=(completed/40*100)+"%";
+ document.getElementById("rewardXP").textContent=xp;
+ document.getElementById("homeBar").style.width=(completed/40*100)+"%";
  document.getElementById("progressText").textContent=completed+" lessen voltooid";
 }
-function hideAll(){
- ["home","course","lesson","result"].forEach(id=>document.getElementById(id).classList.add("hidden"));
-}
-function goHome(){hideAll();document.getElementById("home").classList.remove("hidden")}
-function showCourse(){
- hideAll();document.getElementById("course").classList.remove("hidden");
+function makeUnits(){
  let html="";
  for(let u=1;u<=10;u++){
   html+=`<div class="card"><h2>🌱 Eenheid ${u}</h2>`;
   for(let l=1;l<=4;l++){
-   let number=(u-1)*4+l;
-   let open=number<=completed+1;
-   html+=`<div class="lesson"><span>Les ${number}</span>
-   <button ${open?"":"disabled"} onclick="startLesson(${number})">${number<=completed?"✓ Klaar":open?"START":"🔒"}</button></div>`;
+   let n=(u-1)*4+l,open=n<=completed+1;
+   html+=`<button ${open?"":"disabled"} class="${n<=completed?"secondary":""}" onclick="startLesson(${n})">${n<=completed?"✓":"📖"} Les ${n} ${open?"":"🔒"}</button>`;
   }
   html+="</div>";
  }
  document.getElementById("units").innerHTML=html;
 }
-function startLesson(number){
- currentLesson=number;questionIndex=0;score=0;
- hideAll();document.getElementById("lesson").classList.remove("hidden");
- showQuestion();
+function makeAlphabet(){
+ document.getElementById("letters").innerHTML=alphabet.map((a,i)=>
+ `<div class="letter" onclick="chooseLetter(${i})"><strong>${a[0]}</strong><span>${a[1]}</span></div>`
+ ).join("");
+}
+function chooseLetter(i){
+ document.getElementById("letterBig").textContent=alphabet[i][0];
+ document.getElementById("letterInfo").textContent="Uitspraak: "+alphabet[i][1];
+}
+function startLesson(n){
+ lesson=n;index=0;score=0;
+ showPage("exercise");showQuestion();
 }
 function showQuestion(){
  answered=false;
- let w=words[questionIndex%words.length];
- document.getElementById("questionNumber").textContent=(questionIndex+1)+" / 10";
- document.getElementById("lessonProgress").style.width=(questionIndex*10)+"%";
- document.getElementById("question").textContent="Wat betekent "+w.t+" ("+w.g+")?";
+ let w=vocabulary[index%vocabulary.length];
+ document.getElementById("questionNo").textContent="Vraag "+(index+1)+" / 10";
+ document.getElementById("lessonBar").style.width=(index*10)+"%";
+ document.getElementById("question").textContent="Wat betekent "+w.word+" ("+w.script+")?";
  document.getElementById("feedback").textContent="";
- document.getElementById("nextButton").classList.add("hidden");
- document.getElementById("answers").innerHTML=w.options.map(o=>
- `<button class="option" onclick="checkAnswer('${o.replace(/'/g,"\\'")}')">${o}</button>`).join("");
+ document.getElementById("next").classList.add("hidden");
+ document.getElementById("answers").innerHTML=w.options.map((o,i)=>
+ `<button class="secondary" onclick="answer(${i})">${o}</button>`).join("");
 }
-function checkAnswer(answer){
+function answer(i){
  if(answered)return;
  answered=true;
- let w=words[questionIndex%words.length];
- let correct=answer===w.nl;
- if(correct){score++;xp+=10;document.getElementById("feedback").textContent="Goed gedaan! ⭐";}
- else{document.getElementById("feedback").textContent="Het juiste antwoord is: "+w.nl;}
+ let w=vocabulary[index%vocabulary.length];
+ if(w.options[i]===w.meaning){
+  score++;xp+=10;
+  document.getElementById("feedback").textContent="🎉 Goed gedaan! +10 XP";
+ }else{
+  document.getElementById("feedback").textContent="Het juiste antwoord is: "+w.meaning;
+ }
  localStorage.setItem("zemaXP",xp);
- updateStats();
- document.getElementById("nextButton").classList.remove("hidden");
+ document.getElementById("next").classList.remove("hidden");
+ update();
 }
 function nextQuestion(){
- questionIndex++;
- if(questionIndex>=10){
-  if(currentLesson===completed+1){
-   completed=currentLesson;
+ index++;
+ if(index===10){
+  if(lesson===completed+1){
+   completed=lesson;
    localStorage.setItem("zemaDone",completed);
   }
-  document.getElementById("resultText").textContent="Je behaalde "+score+" op 10 en verdiende "+(score*10)+" XP!";
-  updateStats();hideAll();document.getElementById("result").classList.remove("hidden");
+  document.getElementById("resultText").textContent="Je had "+score+" juiste antwoorden!";
+  showPage("result");makeUnits();
  }else showQuestion();
 }
-updateStats();
+makeUnits();makeAlphabet();update();
 </script>
 </body>
-</ht
+</html>
