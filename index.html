@@ -1,0 +1,402 @@
+!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#58b947">
+<title>ZEMALINGO – Leer Tigrinya</title>
+<style>
+:root{
+ --green:#58b947;--dark:#287b35;--pale:#eaf8df;
+ --yellow:#ffcf45;--ink:#263b2b;--muted:#758275;
+ --white:#fff;--red:#ed7168;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f5faef;color:var(--ink);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:10;background:white;
+ border-bottom:1px solid #e1eadc;padding:12px;
+ display:flex;justify-content:space-around;align-items:center;
+}
+.logo{font-size:20px;font-weight:1000;color:var(--dark)}
+.stat{font-weight:900;font-size:14px}
+main{max-width:680px;margin:auto;padding:16px 14px 100px}
+h1{font-size:27px;margin:12px 0}
+h2{font-size:21px}
+p{line-height:1.5}
+.muted{color:var(--muted)}
+.card{
+ background:white;border:1px solid #e1eadc;border-radius:20px;
+ padding:17px;margin:14px 0;box-shadow:0 3px 12px #294b1710
+}
+.primary{
+ background:var(--green);color:white;border:0;border-radius:14px;
+ padding:14px 18px;font-weight:900;width:100%;margin-top:12px
+}
+.primary:disabled{opacity:.45}
+.secondary{
+ background:white;color:var(--dark);border:2px solid #dcebd5;
+ border-radius:13px;padding:11px 14px;font-weight:800
+}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;background:white;
+ display:flex;justify-content:space-around;padding:9px 3px;
+ border-top:1px solid #e1eadc;z-index:10
+}
+.nav button{border:0;background:none;color:var(--muted);font-weight:800;font-size:12px}
+.nav button.active{color:var(--dark)}
+.nav span{display:block;font-size:22px;margin-bottom:3px}
+.hidden{display:none!important}
+.progress{height:10px;border-radius:20px;background:#e6eee1;overflow:hidden}
+.progress div{height:100%;background:var(--green);transition:width .3s}
+.character-row{display:flex;align-items:center;gap:14px}
+.lion svg{width:125px;max-width:35%;overflow:visible}
+.lion.happy svg{animation:hop .65s ease}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}70%{transform:translateY(-8px)}}
+.avatar svg{width:160px}
+.path{display:flex;flex-direction:column;align-items:center;gap:13px;padding:12px}
+.lesson{
+ width:65px;height:65px;border:0;border-radius:50%;
+ background:var(--green);color:white;font-size:22px;font-weight:900;
+ box-shadow:0 5px 0 #318b37
+}
+.lesson.done{background:var(--yellow);color:#614800;box-shadow:0 5px 0 #d9a92e}
+.lesson.locked{background:#d7dfd2;color:#819080;box-shadow:0 5px 0 #b8c2b2}
+.lesson:nth-child(even){transform:translateX(40px)}
+.lesson:nth-child(odd){transform:translateX(-35px)}
+.unit-title{font-weight:900;color:var(--dark);margin:18px 0 8px}
+.option{
+ display:block;width:100%;padding:15px;margin:9px 0;text-align:left;
+ border:2px solid #e1e9dd;background:white;border-radius:14px;
+ font-weight:800;color:var(--ink)
+}
+.option.selected{background:var(--pale);border-color:var(--green)}
+.option:disabled{opacity:.8}
+.feedback{padding:14px;border-radius:13px;margin:12px 0;font-weight:800}
+.good{background:#e5f8df;color:#267b30}
+.bad{background:#fff0ee;color:#a33c36}
+.word{font-size:30px;font-weight:1000;text-align:center;padding:20px 4px}
+.exercise-top{display:flex;justify-content:space-between;align-items:center}
+.reward{font-size:36px}
+.avatar-box{text-align:center;padding:12px}
+.swatch{width:35px;height:35px;border:2px solid #ddd;border-radius:50%;display:inline-block;margin:5px}
+.small{font-size:12px}
+.combo{color:#d39b16;font-weight:1000;text-align:center}
+.pulse{animation:pulse .45s ease}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.confetti{position:fixed;top:-20px;font-size:22px;animation:fall 1.8s linear forwards;pointer-events:none;z-index:20}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ZEMALINGO</div>
+ <div class="stat">⭐ <b id="xp">0</b></div>
+ <div class="stat">❤️ <b id="hearts">5</b></div>
+ <div class="stat">🔥 <b id="streak">0</b></div>
+</header>
+
+<main>
+<section id="home">
+ <div class="card character-row">
+  <div class="lion" id="lion"></div>
+  <div>
+   <h2>Selam! Welkom bij ZEMALINGO!</h2>
+   <p class="muted">Jouw avontuur om Tigrinya te leren begint hier.</p>
+   <button class="primary" onclick="page('course')">Verder leren</button>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Jouw voortgang</h2>
+  <p id="progressText">0 van 40 lessen</p>
+  <div class="progress"><div id="progressBar"></div></div>
+ </div>
+ <div class="card">
+  <h2>Dagelijkse uitdaging</h2>
+  <p>Voltooi vandaag minstens één les om je leerreeks op te bouwen.</p>
+  <p class="muted">Blijf oefenen en verzamel XP!</p>
+ </div>
+</section>
+
+<section id="course" class="hidden">
+ <h1>Jouw leerpad</h1>
+ <p class="muted">Voltooi elke les om de volgende vrij te spelen.</p>
+ <div id="path"></div>
+</section>
+
+<section id="lessonPage" class="hidden">
+ <div class="exercise-top">
+  <button class="secondary" onclick="page('course')">← Terug</button>
+  <b id="counter">1 / 10</b>
+ </div>
+ <div class="progress" style="margin-top:15px"><div id="lessonBar"></div></div>
+ <p class="muted" id="modeLabel">Oefening</p>
+ <h1 id="question">Kies het juiste antwoord</h1>
+ <div class="word" id="word"></div>
+ <div id="answerArea"></div>
+ <div id="feedback"></div>
+ <div id="combo" class="combo"></div>
+ <button class="primary" id="check" onclick="check()">Controleer</button>
+ <button class="primary hidden" id="next" onclick="next()">Verder</button>
+</section>
+
+<section id="result" class="hidden">
+ <div class="card" style="text-align:center">
+  <div class="reward">🏆</div>
+  <h1>Les voltooid!</h1>
+  <div class="lion" id="resultLion"></div>
+  <h2 id="resultScore">10 van 10 goed!</h2>
+  <h2 id="resultXP">+20 XP</h2>
+  <button class="primary" onclick="page('course')">Verder op het leerpad</button>
+ </div>
+</section>
+
+<section id="person" class="hidden">
+ <h1>Mijn personage</h1>
+ <div class="card">
+  <div class="avatar-box avatar" id="avatar"></div>
+  <h2>Kies je shirtkleur</h2>
+  <button class="swatch" style="background:#58b947" onclick="shirt('#58b947')"></button>
+  <button class="swatch" style="background:#ffcf45" onclick="shirt('#ffcf45')"></button>
+  <button class="swatch" style="background:#4286cf" onclick="shirt('#4286cf')"></button>
+  <button class="swatch" style="background:#d77e9c" onclick="shirt('#d77e9c')"></button>
+  <p class="muted small">Meer kapsels, outfits en accessoires kunnen later worden toegevoegd.</p>
+ </div>
+</section>
+
+<section id="rewards" class="hidden">
+ <h1>Beloningen</h1>
+ <div class="card"><div class="reward">⭐</div><b>Eerste les</b><p>Voltooi je eerste les.</p><span id="badge1"></span></div>
+ <div class="card"><div class="reward">🔥</div><b>Doorzetter</b><p>Oefen op drie verschillende dagen.</p><span id="badge2"></span></div>
+ <div class="card"><div class="reward">🏅</div><b>Leerheld</b><p>Voltooi tien lessen.</p><span id="badge3"></span></div>
+</section>
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="page('home',this)"><span>⌂</span>Start</button>
+ <button onclick="page('course',this)"><span>◎</span>Leren</button>
+ <button onclick="page('person',this)"><span>♙</span>Personage</button>
+ <button onclick="page('rewards',this)"><span>♜</span>Beloningen</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY="zemalingo_v2";
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||{
+ xp:0,hearts:5,streak:0,lastDay:"",days:[],completed:[],shirt:"#58b947"
+};
+let lesson=0,index=0,selected="",answered=false,correctCount=0,combo=0;
+const units=["Begroetingen","Thuis","Familie","Eten en drinken","Dagelijks leven","Mensen","Onderweg","Tijd","Gesprekken","Herhalen"];
+
+// Voorbeeldwoorden: laat Tigrinya en uitspraak controleren door een moedertaalspreker.
+const words=[
+ {ti:"Selam",ge:"ሰላም",nl:"Hallo"},
+ {ti:"Mai",ge:"ማይ",nl:"Water"},
+ {ti:"Bet",ge:"ቤት",nl:"Huis"},
+ {ti:"Buna",ge:"ቡን",nl:"Koffie"},
+ {ti:"Ab",ge:"ኣቦ",nl:"Vader"},
+ {ti:"Ade",ge:"ኣደ",nl:"Moeder"},
+ {ti:"Dehan",ge:"ደሓን",nl:"Goed"},
+ {ti:"Yekenyeley",ge:"የቐንየለይ",nl:"Dank je"},
+ {ti:"Kemey",ge:"ከመይ",nl:"Hoe"},
+ {ti:"Ewe",ge:"እወ",nl:"Ja"}
+];
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(state));
+ stats();
+}
+function stats(){
+ $("xp").textContent=state.xp;
+ $("hearts").textContent=state.hearts;
+ $("streak").textContent=state.streak;
+ $("progressText").textContent=state.completed.length+" van 40 lessen";
+ $("progressBar").style.width=(state.completed.length/40*100)+"%";
+ $("badge1").textContent=state.completed.length>=1?"Verdiend!":"Nog niet verdiend";
+ $("badge2").textContent=state.days.length>=3?"Verdiend!":"Nog niet verdiend";
+ $("badge3").textContent=state.completed.length>=10?"Verdiend!":"Nog niet verdiend";
+}
+function page(name,button){
+ ["home","course","lessonPage","result","person","rewards"].forEach(x=>$(x).classList.add("hidden"));
+ $(name).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(name==="course")renderPath();
+ if(name==="person")renderAvatar();
+ if(name==="rewards")stats();
+}
+function renderPath(){
+ let html="";
+ units.forEach((unit,u)=>{
+  html+=`<div class="unit-title">UNIT ${u+1} · ${unit}</div><div class="path">`;
+  for(let l=0;l<4;l++){
+   let n=u*4+l;
+   let done=state.completed.includes(n);
+   let unlocked=n===0||state.completed.includes(n-1);
+   html+=`<button class="lesson ${done?"done":unlocked?"":"locked"}" ${unlocked?`onclick="start(${n})`:"disabled"}>${done?"✓":unlocked?"★":"🔒"}</button>`;
+  }
+  html+="</div>";
+ });
+ $("path").innerHTML=html;
+}
+function start(n){
+ if(state.hearts<=0){alert("Je hartjes zijn op. Kom later terug om verder te oefenen.");return}
+ lesson=n;index=0;correctCount=0;combo=0;
+ page("lessonPage");renderExercise();
+}
+function currentWords(){
+ return Array.from({length:10},(_,i)=>words[(lesson*3+i)%words.length]);
+}
+function renderExercise(){
+ selected="";answered=false;
+ let item=currentWords()[index],mode=index%5;
+ $("counter").textContent=(index+1)+" / 10";
+ $("lessonBar").style.width=(index*10)+"%";
+ $("feedback").innerHTML="";$("combo").textContent="";
+ $("check").classList.remove("hidden");$("next").classList.add("hidden");
+ $("answerArea").innerHTML="";
+ if(mode===0){
+  $("modeLabel").textContent="Meerkeuze";
+  $("question").textContent="Wat betekent dit woord?";
+  $("word").textContent=item.ti+" ("+item.ge+")";
+  let options=shuffle([item,...words.filter(x=>x!==item).slice(0,3)]);
+  options.forEach(x=>addOption(x.nl,x.nl));
+ }else if(mode===1){
+  $("modeLabel").textContent="Luisteren";
+  $("question").textContent="Luister en kies het woord.";
+  $("word").textContent="🔊 Luister naar het woord";
+  $("answerArea").innerHTML='<button class="secondary" onclick="speakCurrent()">▶ Luister</button>';
+  shuffle([item,...words.filter(x=>x!==item).slice(0,3)]).forEach(x=>addOption(x.ti,x.ti));
+ }else if(mode===2){
+  $("modeLabel").textContent="Typen";
+  $("question").textContent="Typ de Nederlandse betekenis.";
+  $("word").textContent=item.ti+" ("+item.ge+")";
+  $("answerArea").innerHTML='<input id="typed" placeholder="Typ je antwoord..." style="width:100%;padding:15px;border:2px solid #dce8d7;border-radius:12px">';
+ }else if(mode===3){
+  $("modeLabel").textContent="Koppelen";
+  $("question").textContent="Kies de juiste vertaling.";
+  $("word").textContent=item.ti+" ("+item.ge+")";
+  shuffle([item,...words.filter(x=>x!==item).slice(0,3)]).forEach(x=>addOption(x.nl,x.nl));
+ }else{
+  $("modeLabel").textContent="Spreken";
+  $("question").textContent="Spreek dit woord hardop uit.";
+  $("word").textContent=item.ti+" ("+item.ge+")";
+  $("answerArea").innerHTML='<button class="secondary" onclick="listenMic()">🎙️ Start microfoon</button><p class="muted small" id="micStatus">De browser kan herkennen wat je zegt, maar herkent Tigrinya niet op elk apparaat.</p>';
+ }
+}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function addOption(label,value){
+ let b=document.createElement("button");
+ b.className="option";b.textContent=label;
+ b.onclick=()=>{if(answered)return;selected=value;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};
+ $("answerArea").appendChild(b);
+}
+function speakCurrent(){
+ let item=currentWords()[index];
+ if(!("speechSynthesis" in window)){alert("Voorlezen wordt niet ondersteund.");return}
+ speechSynthesis.cancel();
+ let utter=new SpeechSynthesisUtterance(item.ti);
+ utter.lang="ti-ER";
+ speechSynthesis.speak(utter);
+}
+function listenMic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("micStatus").textContent="Spraakherkenning wordt niet ondersteund op deze browser.";return}
+ let rec=new SR();rec.lang="ti-ER";rec.interimResults=false;
+ $("micStatus").textContent="Luister... Spreek nu.";
+ rec.onresult=e=>{
+  selected=e.results[0][0].transcript;
+  $("micStatus").textContent="Herkenning: "+selected;
+ };
+ rec.onerror=()=>{$("micStatus").textContent="De microfoon kon niet starten. Controleer de toestemming."};
+ rec.start();
+}
+function check(){
+ if(answered)return;
+ let item=currentWords()[index],mode=index%5,answer="";
+ if(mode===2)answer=$("typed").value.trim();
+ else answer=selected;
+ if(!answer){$("feedback").innerHTML='<div class="feedback bad">Geef eerst een antwoord.</div>';return}
+ let correct;
+ if(mode===1)correct=answer.toLowerCase()===item.ti.toLowerCase();
+ else if(mode===4)correct=answer.toLowerCase().includes(item.ti.toLowerCase());
+ else correct=answer.toLowerCase()===item.nl.toLowerCase();
+ answered=true;
+ if(correct){
+  correctCount++;combo++;
+  $("feedback").innerHTML='<div class="feedback good">Goed gedaan! ✓ Betekenis: '+item.nl+'</div>';
+  $("combo").textContent=combo>=2?"🔥 "+combo+" op rij!":"";
+  animateLion();
+ }else{
+  combo=0;state.hearts=Math.max(0,state.hearts-1);
+  $("feedback").innerHTML='<div class="feedback bad">Het juiste antwoord is: '+item.nl+'</div>';
+ }
+ $("check").classList.add("hidden");$("next").classList.remove("hidden");
+ $("answerArea").querySelectorAll("button").forEach(x=>x.disabled=true);
+ save();
+}
+function next(){
+ index++;
+ if(index>=10){finish();return}
+ renderExercise();
+}
+function finish(){
+ if(!state.completed.includes(lesson))state.completed.push(lesson);
+ let gained=10+correctCount*2;
+ state.xp+=gained;
+ let today=new Date().toLocaleDateString("en-CA");
+ if(!state.days.includes(today))state.days.push(today);
+ if(state.lastDay!==today){
+  let y=new Date();y.setDate(y.getDate()-1);
+  let yesterday=y.toLocaleDateString("en-CA");
+  state.streak=state.lastDay===yesterday?state.streak+1:1;
+  state.lastDay=today;
+ }
+ $("resultScore").textContent=correctCount+" van de 10 oefeningen juist!";
+ $("resultXP").textContent="+"+gained+" XP";
+ save();confetti();page("result");
+}
+function animateLion(){
+ $("lion").classList.remove("happy");
+ void $("lion").offsetWidth;
+ $("lion").classList.add("happy");
+}
+function confetti(){
+ for(let i=0;i<22;i++){
+  let el=document.createElement("div");el.className="confetti";
+  el.textContent=["⭐","💚","🎉","✨"][i%4];
+  el.style.left=Math.random()*100+"vw";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1900);
+ }
+}
+function shirt(color){state.shirt=color;save();renderAvatar()}
+function renderAvatar(){
+ $("avatar").innerHTML=`<svg viewBox="0 0 180 190" role="img" aria-label="Personage">
+ <circle cx="90" cy="48" r="32" fill="#d99b69"/>
+ <path d="M58 48 Q54 4 91 12 Q130 8 123 51 Q113 26 90 29 Q72 27 58 48" fill="#49352c"/>
+ <circle cx="78" cy="49" r="3" fill="#263b2b"/><circle cx="103" cy="49" r="3" fill="#263b2b"/>
+ <path d="M82 64 Q90 70 99 63" fill="none" stroke="#743e32" stroke-width="3" stroke-linecap="round"/>
+ <path d="M48 174 Q48 91 90 89 Q132 91 132 174Z" fill="${state.shirt}"/>
+ <path d="M75 91 L90 115 L105 91" fill="#fff"/>
+ </svg>`;
+}
+function lionArt(){
+ return `<svg viewBox="0 0 150 150" role="img" aria-label="ZEMALINGO leeuw">
+ <path d="M75 5 C18 3 3 49 12 88 C18 128 46 145 75 144 C106 145 136 120 140 82 C149 39 116 5 75 5" fill="#a96b35"/>
+ <path d="M75 22 C40 22 24 48 28 81 C30 111 51 129 75 129 C102 129 122 107 123 78 C126 46 107 22 75 22" fill="#f3c66b"/>
+ <ellipse cx="57" cy="68" rx="8" ry="10" fill="#fff"/><ellipse cx="94" cy="68" rx="8" ry="10" fill="#fff"/>
+ <circle cx="59" cy="70" r="4" fill="#263b2b"/><circle cx="93" cy="70" r="4" fill="#263b2b"/>
+ <path d="M68 87 Q75 78 83 87 Q80 97 75 97 Q70 97 68 87" fill="#75432e"/>
+ <path d="M75 97 Q67 109 57 99 M75 97 Q83 109 94 99" fill="none" stroke="#75432e" stroke-width="3" stroke-linecap="round"/>
+ </svg>`;
+}
+$("lion").innerHTML=lionArt();
+$("resultLion").innerHTML=lionArt();
+renderAvatar();stats();renderPath();
+</script>
+</body>
+</html>
