@@ -1,0 +1,15 @@
+{
+  "name": "ZEMALINGO",
+  "short_name": "ZEMALINGO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4faef",
+  "theme_color": "#65b94b",
+  "icons": [
+    {
+      "src": "zema-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
