@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#58b947">
+<title>ZEMALINGO - Leer Tigrinya</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4faef;color:#29452b;font-family:Arial,sans-serif}
+header{background:#58b947;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+.logo{font-size:23px}
+.stats{display:flex;gap:12px}
+main{max-width:650px;margin:auto;padding:20px}
+.card{background:white;border:2px solid #e0ecd9;border-radius:20px;padding:20px;margin:18px 0;box-shadow:0 3px 0 #dce8d5}
+h1,h2{text-align:center}
+.mascot{text-align:center;font-size:76px}
+button{border:0;border-radius:14px;background:#58b947;color:white;font-size:17px;font-weight:bold;padding:14px 20px;cursor:pointer;width:100%;margin:7px 0;box-shadow:0 4px 0 #39852d}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #39852d}
+button.option{background:white;color:#29452b;border:2px solid #dce8d5;box-shadow:none}
+button.option:hover{background:#eff9e9}
+.small{color:#71836d;text-align:center}
+.progress{height:12px;background:#e2ebdd;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#58b947;width:0%}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lesson button{width:auto;min-width:100px}
+.hidden{display:none}
+#feedback{text-align:center;font-weight:bold;min-height:28px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🦁 ZEMALINGO</div>
+ <div class="stats">
+  <span>⭐ <span id="xp">0</span></span>
+  <span>❤️ <span id="hearts">5</span></span>
+ </div>
+</header>
+
+<main>
+<section id="home">
+ <div class="card">
+  <div class="mascot">🦁</div>
+  <h1>Welkom bij ZEMALINGO!</h1>
+  <p class="small">Leer elke dag een beetje Tigrinya.</p>
+  <button onclick="showCourse()">START MET LEREN</button>
+ </div>
+ <div class="card">
+  <h2>Jouw vooruitgang</h2>
+  <div class="progress"><div id="homeProgress"></div></div>
+  <p class="small" id="progressText">0 lessen voltooid</p>
+ </div>
+</section>
+
+<section id="course" class="hidden">
+ <h1>🌿 Jouw leerpad</h1>
+ <p class="small">Voltooi lessen om verder te gaan.</p>
+ <div id="units"></div>
+ <button onclick="goHome()">TERUG</button>
+</section>
+
+<section id="lesson" class="hidden">
+ <div class="lesson">
+  <button onclick="showCourse()">✕ Stop</button>
+  <span id="questionNumber">1 / 10</span>
+ </div>
+ <div class="progress"><div id="lessonProgress"></div></div>
+ <div class="card">
+  <div class="mascot">🦁</div>
+  <h2 id="question">Wat betekent Selam?</h2>
+  <div id="answers"></div>
+  <p id="feedback"></p>
+  <button id="nextButton" class="hidden" onclick="nextQuestion()">VERDER</button>
+ </div>
+</section>
+
+<section id="result" class="hidden">
+ <div class="card">
+  <div class="mascot">🦁🎉</div>
+  <h1>Les voltooid!</h1>
+  <p class="small" id="resultText"></p>
+  <button onclick="showCourse()">VERDER LEREN</button>
+ </div>
+</section>
+</main>
+
+<script>
+const words=[
+ {t:"Selam",g:"ሰላም",nl:"Hallo",options:["Hallo","Water","Huis"]},
+ {t:"Mai",g:"ማይ",nl:"Water",options:["Koffie","Water","Moeder"]},
+ {t:"Bet",g:"ቤት",nl:"Huis",options:["Vader","Hallo","Huis"]},
+ {t:"Buna",g:"ቡን",nl:"Koffie",options:["Koffie","Ja","Water"]},
+ {t:"Ab",g:"ኣቦ",nl:"Vader",options:["Moeder","Vader","Huis"]},
+ {t:"Ade",g:"ኣደ",nl:"Moeder",options:["Moeder","Dank je","Hallo"]},
+ {t:"Dehan",g:"ደሓን",nl:"Goed",options:["Water","Goed","Koffie"]},
+ {t:"Yekenyeley",g:"የቐንየለይ",nl:"Dank je",options:["Ja","Dank je","Huis"]},
+ {t:"Kemey",g:"ከመይ",nl:"Hoe",options:["Hoe","Vader","Goed"]},
+ {t:"Ewe",g:"እወ",nl:"Ja",options:["Nee","Hallo","Ja"]}
+];
+
+let xp=Number(localStorage.getItem("zemaXP")||0);
+let completed=Number(localStorage.getItem("zemaDone")||0);
+let currentLesson=0,questionIndex=0,score=0,answered=false;
+
+function updateStats(){
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("homeProgress").style.width=(completed/40*100)+"%";
+ document.getElementById("progressText").textContent=completed+" lessen voltooid";
+}
+function hideAll(){
+ ["home","course","lesson","result"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden")}
+function showCourse(){
+ hideAll();document.getElementById("course").classList.remove("hidden");
+ let html="";
+ for(let u=1;u<=10;u++){
+  html+=`<div class="card"><h2>🌱 Eenheid ${u}</h2>`;
+  for(let l=1;l<=4;l++){
+   let number=(u-1)*4+l;
+   let open=number<=completed+1;
+   html+=`<div class="lesson"><span>Les ${number}</span>
+   <button ${open?"":"disabled"} onclick="startLesson(${number})">${number<=completed?"✓ Klaar":open?"START":"🔒"}</button></div>`;
+  }
+  html+="</div>";
+ }
+ document.getElementById("units").innerHTML=html;
+}
+function startLesson(number){
+ currentLesson=number;questionIndex=0;score=0;
+ hideAll();document.getElementById("lesson").classList.remove("hidden");
+ showQuestion();
+}
+function showQuestion(){
+ answered=false;
+ let w=words[questionIndex%words.length];
+ document.getElementById("questionNumber").textContent=(questionIndex+1)+" / 10";
+ document.getElementById("lessonProgress").style.width=(questionIndex*10)+"%";
+ document.getElementById("question").textContent="Wat betekent "+w.t+" ("+w.g+")?";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextButton").classList.add("hidden");
+ document.getElementById("answers").innerHTML=w.options.map(o=>
+ `<button class="option" onclick="checkAnswer('${o.replace(/'/g,"\\'")}')">${o}</button>`).join("");
+}
+function checkAnswer(answer){
+ if(answered)return;
+ answered=true;
+ let w=words[questionIndex%words.length];
+ let correct=answer===w.nl;
+ if(correct){score++;xp+=10;document.getElementById("feedback").textContent="Goed gedaan! ⭐";}
+ else{document.getElementById("feedback").textContent="Het juiste antwoord is: "+w.nl;}
+ localStorage.setItem("zemaXP",xp);
+ updateStats();
+ document.getElementById("nextButton").classList.remove("hidden");
+}
+function nextQuestion(){
+ questionIndex++;
+ if(questionIndex>=10){
+  if(currentLesson===completed+1){
+   completed=currentLesson;
+   localStorage.setItem("zemaDone",completed);
+  }
+  document.getElementById("resultText").textContent="Je behaalde "+score+" op 10 en verdiende "+(score*10)+" XP!";
+  updateStats();hideAll();document.getElementById("result").classList.remove("hidden");
+ }else showQuestion();
+}
+updateStats();
+</script>
+</body>
+</ht
