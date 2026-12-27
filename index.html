@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="nl">
+html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -294,6 +293,143 @@ if(profile){
  $("homeAvatar").textContent=profile.avatar;
  show("home");
 }else show("welcome");
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZEMALINGO - Avatar</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  background:#f2f8e9;color:#214b32;
+  text-align:center;padding:20px;
+}
+h1{color:#23834b}
+.panel{
+  max-width:440px;margin:20px auto;
+  background:white;padding:22px;border-radius:24px;
+  box-shadow:0 5px 18px #0001;
+}
+.avatar{
+  width:180px;height:220px;margin:15px auto;
+  position:relative;
+  background:#f2c49b;border-radius:90px 90px 35px 35px;
+  border:5px solid #214b32;
+}
+.hair{
+  position:absolute;top:-5px;left:8px;
+  width:154px;height:65px;
+  background:#38251c;border-radius:90px 90px 20px 20px;
+}
+.eyes{
+  position:absolute;top:82px;width:100%;
+  font-size:28px;letter-spacing:30px;
+}
+.mouth{
+  position:absolute;top:125px;left:70px;
+  font-size:25px;
+}
+.shirt{
+  position:absolute;bottom:0;left:20px;
+  width:130px;height:75px;
+  background:#36a968;border-radius:30px 30px 20px 20px;
+}
+.hat{
+  display:none;position:absolute;top:-25px;left:35px;
+  width:100px;height:35px;background:#e8bd35;
+  border-radius:50% 50% 5px 5px;
+  border-bottom:8px solid #c99720;
+}
+.glasses{
+  display:none;position:absolute;top:75px;left:25px;
+  font-size:48px;
+}
+button{
+  border:0;border-radius:12px;padding:12px 16px;
+  margin:5px;background:#23834b;color:white;
+  font-size:15px;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.options{margin:12px 0}
+</style>
+</head>
+<body>
+
+<h1>🦁 ZEMALINGO</h1>
+<h2>Mijn avatar-kleedkamer</h2>
+
+<div class="panel">
+  <div class="avatar">
+    <div class="hair" id="hair"></div>
+    <div class="eyes">• •</div>
+    <div class="mouth">⌣</div>
+    <div class="shirt" id="shirt"></div>
+    <div class="hat" id="hat"></div>
+    <div class="glasses" id="glasses">👓</div>
+  </div>
+
+  <h3>Kies je kapsel</h3>
+  <div class="options">
+    <button onclick="hair('#38251c')">Donker</button>
+    <button onclick="hair('#713b20')">Bruin</button>
+    <button onclick="hair('#d5a12b')">Blond</button>
+    <button onclick="hair('#171717')">Zwart</button>
+  </div>
+
+  <h3>Kies je shirt</h3>
+  <div class="options">
+    <button onclick="shirt('#36a968')">Groen</button>
+    <button onclick="shirt('#e9c33c')">Geel</button>
+    <button onclick="shirt('#398bd0')">Blauw</button>
+    <button onclick="shirt('#d65b77')">Roze</button>
+    <button onclick="shirt('#8c62c7')">Paars</button>
+  </div>
+
+  <h3>Accessoires</h3>
+  <div class="options">
+    <button onclick="toggle('hat')">🎩 Hoed aan/uit</button>
+    <button onclick="toggle('glasses')">👓 Bril aan/uit</button>
+  </div>
+
+  <button onclick="save()">💾 Outfit opslaan</button>
+  <p id="message"></p>
+</div>
+
+<script>
+function hair(color){
+  document.getElementById('hair').style.background=color;
+}
+function shirt(color){
+  document.getElementById('shirt').style.background=color;
+}
+function toggle(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==='block'?'none':'block';
+}
+function save(){
+  const outfit={
+    hair:document.getElementById('hair').style.background,
+    shirt:document.getElementById('shirt').style.background,
+    hat:document.getElementById('hat').style.display,
+    glasses:document.getElementById('glasses').style.display
+  };
+  localStorage.setItem('zemalingoAvatar',JSON.stringify(outfit));
+  document.getElementById('message').textContent='✅ Je outfit is opgeslagen!';
+}
+function load(){
+  const outfit=JSON.parse(localStorage.getItem('zemalingoAvatar')||'null');
+  if(!outfit)return;
+  document.getElementById('hair').style.background=outfit.hair;
+  document.getElementById('shirt').style.background=outfit.shirt;
+  document.getElementById('hat').style.display=outfit.hat;
+  document.getElementById('glasses').style.display=outfit.glasses;
+}
+load();
 </script>
 </body>
 </html>
