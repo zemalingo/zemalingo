@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZEMALINGO Avatar Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#eaf5df;color:#17452e;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#17683e;color:white;padding:18px;
+ text-align:center;font-weight:900;font-size:23px;
+ letter-spacing:2px;
+}
+main{max-width:950px;margin:auto;padding:20px}
+h2{margin:8px 0}
+.studio{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:20px;align-items:start;
+}
+.preview,.custom{
+ background:white;border-radius:25px;padding:20px;
+ box-shadow:0 8px 25px #17452e18;
+}
+.preview{
+ background:linear-gradient(145deg,#d9f3c8,#fff1c9);
+ text-align:center;
+}
+.avatar{
+ width:260px;height:340px;max-width:100%;
+ display:block;margin:10px auto;
+}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+button{
+ border:0;border-radius:12px;padding:11px 13px;
+ background:#e9f4e3;color:#205d38;
+ font-weight:bold;cursor:pointer;
+}
+button.active,button:hover{background:#21834c;color:white}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.swatch{
+ width:42px;height:42px;border-radius:50%;
+ border:3px solid white;box-shadow:0 0 0 1px #bbb;
+}
+.save{
+ width:100%;background:#21834c;color:white;
+ padding:15px;font-size:16px;margin-top:12px;
+}
+small{color:#64816c}
+@media(max-width:650px){
+ .studio{grid-template-columns:1fr}
+ .avatar{height:310px}
+}
+</style>
+</head>
+<body>
+<header>🦁 ZEMALINGO AVATAR STUDIO</header>
+<main>
+<h2>Maak jouw personage!</h2>
+<p><small>Ontwerp je eigen stijl en bewaar je outfit.</small></p>
+
+<div class="studio">
+<section class="preview">
+ <h2>Jouw avatar</h2>
+ <svg class="avatar" viewBox="0 0 260 340" id="avatar">
+  <defs>
+   <linearGradient id="skinShade" x2="0.8" y2="1">
+    <stop stop-color="#f8d2ae"/>
+    <stop offset="1" stop-color="#d99469"/>
+   </linearGradient>
+   <linearGradient id="shirtShade" x2="0" y2="1">
+    <stop stop-color="#64d58b"/>
+    <stop offset="1" stop-color="#16834d"/>
+   </linearGradient>
+   <filter id="shadow">
+    <feDropShadow dx="0" dy="5" stdDeviation="4" flood-opacity=".15"/>
+   </filter>
+  </defs>
+
+  <!-- legs -->
+  <path d="M91 263 L88 315 Q105 329 119 316 L128 266Z" fill="#e9b18b"/>
+  <path d="M137 266 L143 316 Q159 329 174 314 L164 260Z" fill="#e9b18b"/>
+  <!-- shoes -->
+  <path d="M83 307 Q105 300 122 316 L120 333 L75 333 Q69 319 83 307Z" fill="#294b3a"/>
+  <path d="M143 315 Q164 300 181 309 L192 331 L144 333Z" fill="#294b3a"/>
+  <path d="M80 325 L120 325 M148 325 L188 325" stroke="#f4cf55" stroke-width="5"/>
+
+  <!-- body -->
+  <path id="shirt" d="M76 155 Q92 140 113 140 L147 140 Q171 142 184 159 L205 239 Q210 258 190 265 L69 265 Q50 256 57 238Z" fill="url(#shirtShade)" filter="url(#shadow)"/>
+  <path d="M110 145 Q130 165 150 145" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="5"/>
+  <path d="M115 183 L145 183 L130 211Z" fill="#f3d45a" opacity=".9"/>
+
+  <!-- neck -->
+  <path d="M110 119 L110 153 Q130 171 151 151 L150 117Z" fill="url(#skinShade)"/>
+
+  <!-- ears -->
+  <ellipse cx="76" cy="91" rx="14" ry="22" fill="#d99469"/>
+  <ellipse cx="184" cy="91" rx="14" ry="22" fill="#d99469"/>
+
+  <!-- face -->
+  <path d="M77 65 Q80 20 130 23 Q180 20 183 66 L176 113 Q168 151 130 155 Q92 151 84 113Z"
+        fill="url(#skinShade)" filter="url(#shadow)"/>
+
+  <!-- hair back -->
+  <path id="hairBack" d="M73 94 Q52 15 130 13 Q208 15 187 97 L174 66 Q160 48 130 49 Q99 48 85 67Z" fill="#38251f"/>
+
+  <!-- eyebrows -->
+  <path d="M96 85 Q109 76 119 85 M141 85 Q153 76 165 85"
+        fill="none" stroke="#493026" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- eyes -->
+  <ellipse cx="108" cy="101" rx="8" ry="10" fill="#fff"/>
+  <ellipse cx="152" cy="101" rx="8" ry="10" fill="#fff"/>
+  <circle cx="109" cy="102" r="5" fill="#263e35"/>
+  <circle cx="153" cy="102" r="5" fill="#263e35"/>
+  <circle cx="111" cy="99" r="2" fill="white"/>
+  <circle cx="155" cy="99" r="2" fill="white"/>
+
+  <!-- nose and smile -->
+  <path d="M129 103 Q121 120 132 121" fill="none" stroke="#b97758" stroke-width="3" stroke-linecap="round"/>
+  <path d="M113 132 Q130 147 148 132" fill="none" stroke="#873e3b" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- hair front -->
+  <path id="hairFront" d="M77 87 Q69 17 130 17 Q194 17 184 89 Q165 59 145 56 Q115 46 92 68Z" fill="#38251f"/>
+
+  <!-- optional hat -->
+  <g id="hat" style="display:none">
+   <path d="M83 48 Q85 4 130 5 Q175 4 177 48Z" fill="#e6b936"/>
+   <path d="M70 48 Q130 37 190 48 L187 59 Q130 68 73 59Z" fill="#c38c20"/>
+  </g>
+
+  <!-- optional glasses -->
+  <g id="glasses" style="display:none" fill="none" stroke="#263b35" stroke-width="5">
+   <rect x="88" y="88" width="38" height="28" rx="10"/>
+   <rect x="134" y="88" width="38" height="28" rx="10"/>
+   <path d="M126 99 L134 99"/>
+  </g>
+
+  <!-- earrings -->
+  <g id="earrings" style="display:none" fill="#f2ca50">
+   <circle cx="76" cy="119" r="6"/><circle cx="184" cy="119" r="6"/>
+  </g>
+ </svg>
+ <div id="status">✨ Klaar om te stylen!</div>
+</section>
+
+<section class="custom">
+ <h2>Pas je avatar aan</h2>
+ <div class="tabs">
+  <button class="active" onclick="show('skin',this)">Huidskleur</button>
+  <button onclick="show('hair',this)">Haar</button>
+  <button onclick="show('clothes',this)">Kleding</button>
+  <button onclick="show('extras',this)">Accessoires</button>
+ </div>
+
+ <div id="skin" class="panel">
+  <b>Kies je huidskleur</b>
+  <div class="choice">
+   <button class="swatch" style="background:#f5d1b0" onclick="setSkin('#f5d1b0','#d99469')"></button>
+   <button class="swatch" style="background:#d99b70" onclick="setSkin('#e9b58e','#b97854')"></button>
+   <button class="swatch" style="background:#a96642" onclick="setSkin('#c7865e','#905234')"></button>
+   <button class="swatch" style="background:#75452f" onclick="setSkin('#a86b49','#70432e')"></button>
+   <button class="swatch" style="background:#4b3027" onclick="setSkin('#80513a','#543324')"></button>
+  </div>
+ </div>
+
+ <div id="hair" class="panel" style="display:none">
+  <b>Kies je haarkleur</b>
+  <div class="choice">
+   <button class="swatch" style="background:#211b19" onclick="setHair('#211b19')"></button>
+   <button class="swatch" style="background:#63351f" onclick="setHair('#63351f')"></button>
+   <button class="swatch" style="background:#b97836" onclick="setHair('#b97836')"></button>
+   <button class="swatch" style="background:#e2c16b" onclick="setHair('#e2c16b')"></button>
+   <button class="swatch" style="background:#a64b37" onclick="setHair('#a64b37')"></button>
+   <button class="swatch" style="background:#493b7a" onclick="setHair('#493b7a')"></button>
+  </div>
+  <b>Kies je kapsel</b>
+  <div class="choice">
+   <button onclick="setStyle(0)">Kort</button>
+   <button onclick="setStyle(1)">Krullen</button>
+   <button onclick="setStyle(2)">Lang</button>
+   <button onclick="setStyle(3)">Pony</button>
+  </div>
+ </div>
+
+ <div id="clothes" class="panel" style="display:none">
+  <b>Kies je outfit</b>
+  <div class="choice">
+   <button onclick="setShirt('#16834d')">Groen</button>
+   <button onclick="setShirt('#e7c13d')">Goud</button>
+   <button onclick="setShirt('#367cc6')">Blauw</button>
+   <button onclick="setShirt('#bd4d79')">Roze</button>
+   <button onclick="setShirt('#7d5ab7')">Paars</button>
+   <button onclick="setShirt('#242b37')">Zwart</button>
+   <button onclick="setShirt('#f0eee5')">Wit</button>
+  </div>
+ </div>
+
+ <div id="extras" class="panel" style="display:none">
+  <b>Maak je look compleet</b>
+  <div class="choice">
+   <button onclick="toggle('hat')">🧢 Hoed</button>
+   <button onclick="toggle('glasses')">👓 Bril</button>
+   <button onclick="toggle('earrings')">✨ Oorbellen</button>
+   <button onclick="hideExtras()">Alles uit</button>
+  </div>
+ </div>
+
+ <button class="save" onclick="save()">💾 Bewaar mijn avatar</button>
+ <button onclick="resetAvatar()">↩️ Opnieuw beginnen</button>
+</section>
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function show(id,btn){
+ ['skin','hair','clothes','extras'].forEach(x=>$(x).style.display=x===id?'block':'none');
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+}
+function setSkin(light,dark){
+ document.querySelectorAll('#avatar path').forEach(p=>{
+  if(p.getAttribute('fill')==='url(#skinShade)')p.setAttribute('fill',light);
+ });
+ $('avatar').querySelector('#skinShade stop').setAttribute('stop-color',light);
+ $('avatar').querySelector('#skinShade stop[offset="1"]').setAttribute('stop-color',dark);
+}
+function setHair(color){
+ $('hairBack').setAttribute('fill',color);
+ $('hairFront').setAttribute('fill',color);
+}
+function setShirt(color){
+ $('shirt').setAttribute('fill',color);
+}
+function setStyle(style){
+ const shapes=[
+  ['M73 94 Q52 15 130 13 Q208 15 187 97 L174 66 Q160 48 130 49 Q99 48 85 67Z',
+   'M73 94 Q52 15 130 13 Q208 15 187 97 Q177 50 160 60 Q147 34 130 60 Q108 35 95 63 Q79 48 73 94Z',
+   'M73 94 Q52 15 130 13 Q208 15 187 97 L192 185 Q170 210 172 75 Q130 38 88 75 L88 185 Q65 200 68 100Z',
+   'M73 94 Q52 15 130 13 Q208 15 187 97 Q164 58 130 73 Q98 53 73 94Z'
+  ];
+ const front=[
+  'M77 87 Q69 17 130 17 Q194 17 184 89 Q165 59 145 56 Q115 46 92 68Z',
+  'M77 87 Q64 17 130 17 Q197 17 184 89 Q169 45 150 65 Q128 38 112 67 Q89 45 77 87Z',
+  'M77 87 Q69 17 130 17 Q194 17 184 89 Q165 59 145 56 Q115 46 92 68Z',
+  'M77 87 Q69 17 130 17 Q194 17 184 89 Q164 74 145 79 Q126 97 111 79 Q92 73 77 87Z'
+ ];
+ $('hairBack').setAttribute('d',shapes[style]);
+ $('hairFront').setAttribute('d',front[style]);
+}
+function toggle(id){
+ $(id).style.display=$(id).style.display==='none'?'block':'none';
+}
+function hideExtras(){
+ ['hat','glasses','earrings'].forEach(x=>$(x).style.display='none');
+}
+function save(){
+ const data={
+  hair:$('hairFront').getAttribute('fill')||'#38251f',
+  hairStyle:$('hairFront').getAttribute('d'),
+  backStyle:$('hairBack').getAttribute('d'),
+  shirt:$('shirt').getAttribute('fill'),
+  hat:$('hat').style.display,
+  glasses:$('glasses').style.display,
+  earrings:$('earrings').style.display,
+  skinLight:$('skinShade').children[0].getAttribute('stop-color'),
+  skinDark:$('skinShade').children[1].getAttribute('stop-color')
+ };
+ localStorage.setItem('zemalingoAvatarStudio',JSON.stringify(data));
+ $('status').textContent='✅ Je avatar is opgeslagen!';
+}
+function resetAvatar(){
+ localStorage.removeItem('zemalingoAvatarStudio');
+ location.reload();
+}
+function load(){
+ const d=JSON.parse(localStorage.getItem('zemalingoAvatarStudio')||'null');
+ if(!d)return;
+ setHair(d.hair);setShirt(d.shirt);
+ $('hairFront').setAttribute('d',d.hairStyle);
+ $('hairBack').setAttribute('d',d.backStyle);
+ $('hat').style.display=d.hat;
+ $('glasses').style.display=d.glasses;
+ $('earrings').style.display=d.earrings;
+ setSkin(d.skinLight,d.skinDark);
+}
+load();
+</script>
+</body>
+</html>
