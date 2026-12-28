@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -38,10 +37,21 @@ input{width:100%;padding:16px;border:2px solid #dce8d5;border-radius:12px;font-s
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .letter{background:#eff8e9;border:2px solid #dcebd4;border-radius:12px;padding:12px 3px;text-align:center;cursor:pointer}
 .letter strong{display:block;font-size:26px;color:#39852d}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:2px solid #e2ebdc;display:flex;justify-content:space-around;padding:7px;z-index:5}
-.nav button{width:auto;flex:1;background:white;color:#53734b;box-shadow:none;font-size:12px;padding:10px 2px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:2px solid #e2ebdc;display:flex;justify-content:space-around;padding:7px 3px;z-index:5}
+.nav button{width:auto;flex:1;background:white;color:#53734b;box-shadow:none;font-size:11px;padding:10px 1px;margin:0}
 .small{font-size:13px;color:#71836d}
 .hidden{display:none!important}
+
+/* AVATAR STUDIO */
+.avatar-studio{background:linear-gradient(145deg,#e4f5d8,#fff4d6);border:3px solid #d5e9c9;border-radius:24px;padding:15px;text-align:center}
+.avatar-preview{background:linear-gradient(160deg,#c8edb7,#f8e9bd);border-radius:22px;padding:10px;margin:15px 0}
+.avatar-art{width:100%;max-width:280px;height:300px}
+.avatar-heading{color:#39852d;font-size:13px;font-weight:bold;text-transform:uppercase;margin-top:18px}
+.avatar-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.avatar-options button{width:auto;min-width:65px;padding:12px;font-size:14px}
+.avatar-options .color{min-width:42px;width:42px;height:42px;padding:0;border:3px solid white;border-radius:50%}
+.avatar-options .color.active{outline:3px solid #39852d}
+.avatar-save{background:#e8b933;color:#29452b}
 </style>
 </head>
 <body>
@@ -55,7 +65,6 @@ input{width:100%;padding:16px;border:2px solid #dce8d5;border-radius:12px;font-s
 </header>
 
 <main>
-
 <section id="welcome" class="page">
  <div class="card center">
   <div class="lion">🦁</div>
@@ -166,6 +175,87 @@ input{width:100%;padding:16px;border:2px solid #dce8d5;border-radius:12px;font-s
   <p>🌱 Doorzetter: voltooi vijf lessen.</p>
  </div>
 </section>
+
+<!-- NIEUWE AVATARSTUDIO -->
+<section id="avatarStudio" class="page">
+ <div class="avatar-studio">
+  <h1>🎨 Mijn avatar</h1>
+  <p>Maak je eigen ZEMALINGO-personage!</p>
+
+  <div class="avatar-preview">
+   <svg class="avatar-art" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
+    <!-- Haar achteraan -->
+    <path id="avatarHairBack" d="M65 110 Q55 25 130 25 Q205 25 195 110 L190 190 L70 190Z" fill="#38251c"/>
+    <!-- Oren en hoofd -->
+    <circle id="avatarEar1" cx="77" cy="125" r="18" fill="#c98759"/>
+    <circle id="avatarEar2" cx="183" cy="125" r="18" fill="#c98759"/>
+    <rect id="avatarSkinNeck" x="108" y="185" width="44" height="48" rx="15" fill="#c98759"/>
+    <ellipse id="avatarSkin" cx="130" cy="125" rx="58" ry="72" fill="#c98759"/>
+    <!-- Haar vooraan -->
+    <path id="avatarHairFront" d="M73 105 Q65 40 130 43 Q195 40 187 105 Q160 72 130 83 Q100 72 73 105Z" fill="#38251c"/>
+    <!-- Ogen -->
+    <ellipse cx="108" cy="130" rx="5" ry="7" fill="#29221e"/>
+    <ellipse cx="152" cy="130" rx="5" ry="7" fill="#29221e"/>
+    <path d="M115 160 Q130 170 145 160" fill="none" stroke="#743e36" stroke-width="4" stroke-linecap="round"/>
+    <!-- Shirt -->
+    <path id="avatarShirt" d="M85 210 Q130 190 175 210 L215 290 L45 290Z" fill="#58b947"/>
+    <path d="M110 205 Q130 225 150 205" fill="none" stroke="#29452b" stroke-width="4"/>
+    <!-- Bril -->
+    <g id="avatarGlasses" style="display:none" fill="none" stroke="#263b2b" stroke-width="5">
+     <circle cx="108" cy="130" r="17"/>
+     <circle cx="152" cy="130" r="17"/>
+     <path d="M125 130 L135 130"/>
+    </g>
+    <!-- Hoed -->
+    <g id="avatarHat" style="display:none">
+     <path d="M65 65 Q130 -5 195 65Z" fill="#e8b933" stroke="#9d7421" stroke-width="4"/>
+     <path d="M55 68 Q130 48 205 68" fill="none" stroke="#9d7421" stroke-width="9"/>
+    </g>
+   </svg>
+  </div>
+
+  <div class="avatar-heading">Huidskleur</div>
+  <div class="avatar-options">
+   <button class="color" style="background:#f1c49b" onclick="avatarSkin('#f1c49b')"></button>
+   <button class="color" style="background:#c98759" onclick="avatarSkin('#c98759')"></button>
+   <button class="color" style="background:#985b3d" onclick="avatarSkin('#985b3d')"></button>
+   <button class="color" style="background:#633b2c" onclick="avatarSkin('#633b2c')"></button>
+  </div>
+
+  <div class="avatar-heading">Haarkleur</div>
+  <div class="avatar-options">
+   <button class="color" style="background:#38251c" onclick="avatarHair('#38251c')"></button>
+   <button class="color" style="background:#8b4b24" onclick="avatarHair('#8b4b24')"></button>
+   <button class="color" style="background:#d9a441" onclick="avatarHair('#d9a441')"></button>
+   <button class="color" style="background:#252525" onclick="avatarHair('#252525')"></button>
+  </div>
+
+  <div class="avatar-heading">Kapsel</div>
+  <div class="avatar-options">
+   <button class="secondary" onclick="avatarCut(1)">Kort</button>
+   <button class="secondary" onclick="avatarCut(2)">Krullen</button>
+   <button class="secondary" onclick="avatarCut(3)">Lang</button>
+  </div>
+
+  <div class="avatar-heading">Kleding</div>
+  <div class="avatar-options">
+   <button class="color" style="background:#58b947" onclick="avatarClothes('#58b947')"></button>
+   <button class="color" style="background:#e8b933" onclick="avatarClothes('#e8b933')"></button>
+   <button class="color" style="background:#4389c7" onclick="avatarClothes('#4389c7')"></button>
+   <button class="color" style="background:#a65bb5" onclick="avatarClothes('#a65bb5')"></button>
+   <button class="color" style="background:#e36b6b" onclick="avatarClothes('#e36b6b')"></button>
+  </div>
+
+  <div class="avatar-heading">Accessoires</div>
+  <div class="avatar-options">
+   <button class="secondary" onclick="avatarToggle('avatarHat')">🎩 Hoed</button>
+   <button class="secondary" onclick="avatarToggle('avatarGlasses')">👓 Bril</button>
+  </div>
+
+  <button class="avatar-save" onclick="saveZemaAvatar()">💾 AVATAR OPSLAAN</button>
+  <p class="small">Je aanpassingen worden op dit apparaat bewaard.</p>
+ </div>
+</section>
 </main>
 
 <nav class="nav hidden" id="navigation">
@@ -173,11 +263,12 @@ input{width:100%;padding:16px;border:2px solid #dce8d5;border-radius:12px;font-s
  <button onclick="show('course')">📚<br>Leren</button>
  <button onclick="show('alphabet')">🔤<br>Alfabet</button>
  <button onclick="show('rewards')">🏆<br>Beloningen</button>
+ <button onclick="show('avatarStudio')">👤<br>Avatar</button>
 </nav>
 
 <script>
 const $=id=>document.getElementById(id);
-const pages=["welcome","namePage","avatarPage","goalPage","home","course","alphabet","lesson","result","rewards"];
+const pages=["welcome","namePage","avatarPage","goalPage","home","course","alphabet","lesson","result","rewards","avatarStudio"];
 let profile=JSON.parse(localStorage.getItem("zemaProfile")||"null");
 let xp=Number(localStorage.getItem("zemaXP")||0);
 let completed=Number(localStorage.getItem("zemaDone")||0);
@@ -289,7 +380,68 @@ function nextQuestion(){
   makeUnits();show("result");
  }else showQuestion();
 }
+
+/* AVATARSTUDIO FUNCTIES */
+let avatarData={
+ skin:"#c98759",
+ hair:"#38251c",
+ shirt:"#58b947",
+ cut:1,
+ hat:false,
+ glasses:false
+};
+
+function avatarSkin(color){
+ avatarData.skin=color;
+ $("avatarSkin").setAttribute("fill",color);
+ $("avatarSkinNeck").setAttribute("fill",color);
+ $("avatarEar1").setAttribute("fill",color);
+ $("avatarEar2").setAttribute("fill",color);
+}
+function avatarHair(color){
+ avatarData.hair=color;
+ $("avatarHairBack").setAttribute("fill",color);
+ $("avatarHairFront").setAttribute("fill",color);
+}
+function avatarClothes(color){
+ avatarData.shirt=color;
+ $("avatarShirt").setAttribute("fill",color);
+}
+function avatarCut(n){
+ avatarData.cut=n;
+ const cuts={
+  1:["M65 110 Q55 25 130 25 Q205 25 195 110 L190 190 L70 190Z","M73 105 Q65 40 130 43 Q195 40 187 105 Q160 72 130 83 Q100 72 73 105Z"],
+  2:["M65 110 Q45 20 130 25 Q215 20 195 110 Q220 150 190 190 L70 190 Q40 150 65 110Z","M65 105 Q60 35 130 43 Q200 35 195 105 Q175 75 160 85 Q130 65 100 85 Q80 75 65 105Z"],
+  3:["M65 105 Q55 25 130 25 Q205 25 195 105 L205 245 L55 245Z","M73 105 Q65 40 130 43 Q195 40 187 105 Q160 72 130 83 Q100 72 73 105Z"]
+ };
+ $("avatarHairBack").setAttribute("d",cuts[n][0]);
+ $("avatarHairFront").setAttribute("d",cuts[n][1]);
+}
+function avatarToggle(id){
+ avatarData[id==="avatarHat"?"hat":"glasses"]=!avatarData[id==="avatarHat"?"hat":"glasses"];
+ $(id).style.display=$(id).style.display==="none"?"block":"none";
+}
+function saveZemaAvatar(){
+ localStorage.setItem("zemalingoInAppAvatar",JSON.stringify(avatarData));
+ alert("Je avatar is opgeslagen! 🎉");
+}
+function loadZemaAvatar(){
+ let saved=localStorage.getItem("zemalingoInAppAvatar");
+ if(!saved)return;
+ try{
+  avatarData=JSON.parse(saved);
+  avatarSkin(avatarData.skin);
+  avatarHair(avatarData.hair);
+  avatarClothes(avatarData.shirt);
+  avatarCut(avatarData.cut||1);
+  $("avatarHat").style.display=avatarData.hat?"block":"none";
+  $("avatarGlasses").style.display=avatarData.glasses?"block":"none";
+ }catch(e){}
+}
+
 makeAvatars();makeAlphabet();makeUnits();
+loadZemaAvatar();
+
 if(profile){
  $("homeName").textContent=profile.name;
  $("homeAvatar").textContent=profile.avatar;
