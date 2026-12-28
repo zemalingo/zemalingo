@@ -1,452 +1,97 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#58b947">
-<title>ZEMALINGO</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f7fbea;color:#29452b;font-family:Arial,sans-serif}
-header{height:65px;background:white;border-bottom:2px solid #e6eedf;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;color:#58a947}
-.stats{font-weight:bold;display:flex;gap:14px}
-main{max-width:620px;margin:auto;padding:20px 16px 100px}
-.page{display:none}.page.active{display:block}
-.card{background:white;border:2px solid #e2ebdc;border-radius:20px;padding:22px;margin:15px 0;box-shadow:0 3px 0 #e2ebdc}
-.center{text-align:center}
-.lion{font-size:85px;animation:bounce 2s infinite}
-@keyframes bounce{50%{transform:translateY(-9px)}}
-h1{font-size:29px}h2{font-size:22px}
-p{line-height:1.5}
-button{border:0;background:#58b947;color:white;border-radius:14px;padding:16px;font-weight:bold;font-size:16px;width:100%;margin:7px 0;cursor:pointer;box-shadow:0 4px 0 #39852d}
-button:active{transform:translateY(3px);box-shadow:none}
-.secondary{background:white;color:#39852d;border:2px solid #dce8d5;box-shadow:none}
-input{width:100%;padding:16px;border:2px solid #dce8d5;border-radius:12px;font-size:17px;margin:8px 0}
-.avatars{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.avatar{font-size:38px;background:#eff8e9;border:3px solid transparent;border-radius:15px;padding:10px;width:70px}
-.avatar.selected{border-color:#58b947}
-.goal{padding:15px;border:2px solid #e1eadb;border-radius:13px;margin:8px 0;cursor:pointer}
-.goal.selected{border-color:#58b947;background:#eff8e9}
-.path{display:flex;flex-direction:column;align-items:center;gap:12px}
-.node{width:78px;height:78px;border-radius:50%;font-size:28px;padding:0;background:#58b947;border:5px solid #d6eccb}
-.node.locked{background:#dce4d8;border-color:#cbd5c6;box-shadow:0 4px 0 #bbc7b5}
-.unit{background:#58b947;color:white;padding:15px;border-radius:14px;text-align:center;width:100%;font-weight:bold;margin:10px 0}
-.progress{height:12px;background:#e4ecdf;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#58b947;width:0%}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.letter{background:#eff8e9;border:2px solid #dcebd4;border-radius:12px;padding:12px 3px;text-align:center;cursor:pointer}
-.letter strong{display:block;font-size:26px;color:#39852d}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:2px solid #e2ebdc;display:flex;justify-content:space-around;padding:7px 3px;z-index:5}
-.nav button{width:auto;flex:1;background:white;color:#53734b;box-shadow:none;font-size:11px;padding:10px 1px;margin:0}
-.small{font-size:13px;color:#71836d}
-.hidden{display:none!important}
-
-/* AVATAR STUDIO */
-.avatar-studio{background:linear-gradient(145deg,#e4f5d8,#fff4d6);border:3px solid #d5e9c9;border-radius:24px;padding:15px;text-align:center}
-.avatar-preview{background:linear-gradient(160deg,#c8edb7,#f8e9bd);border-radius:22px;padding:10px;margin:15px 0}
-.avatar-art{width:100%;max-width:280px;height:300px}
-.avatar-heading{color:#39852d;font-size:13px;font-weight:bold;text-transform:uppercase;margin-top:18px}
-.avatar-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
-.avatar-options button{width:auto;min-width:65px;padding:12px;font-size:14px}
-.avatar-options .color{min-width:42px;width:42px;height:42px;padding:0;border:3px solid white;border-radius:50%}
-.avatar-options .color.active{outline:3px solid #39852d}
-.avatar-save{background:#e8b933;color:#29452b}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZEMALINGO</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="avatar.css">
 </head>
 <body>
 
-<header>
- <div class="logo">🦁 ZEMALINGO</div>
- <div class="stats">
-  <span>⭐ <b id="xp">0</b></span>
-  <span>🔥 <b id="streak">0</b></span>
- </div>
-</header>
+  <header class="topbar">
+    <a class="logo" href="#" onclick="showPage('home')">🦁 ZEMALINGO</a>
+    <div class="stats">
+      <span>🔥 <b id="xp">0</b> XP</span>
+      <span>💛 <b id="completed">0</b></span>
+    </div>
+  </header>
 
-<main>
-<section id="welcome" class="page">
- <div class="card center">
-  <div class="lion">🦁</div>
-  <h1>Welkom bij ZEMALINGO!</h1>
-  <p>Leer Tigrinya op een leuke manier.</p>
-  <button onclick="show('namePage')">AAN DE SLAG</button>
-  <button class="secondary" onclick="show('namePage')">IK BEN NIEUW</button>
-  <p class="small">Je hebt geen e-mailadres nodig.</p>
- </div>
-</section>
+  <main>
+    <section id="welcome" class="page active">
+      <div class="hero">
+        <div class="lion">🦁</div>
+        <h1>Welkom bij ZEMALINGO!</h1>
+        <p>Leer Tigrinya stap voor stap.</p>
+        <input id="usernameInput" placeholder="Kies je gebruikersnaam" maxlength="20">
+        <button onclick="startApp()">Begin met leren</button>
+      </div>
+    </section>
 
-<section id="namePage" class="page">
- <div class="card center">
-  <div class="lion">🦁</div>
-  <h1>Hoe heet je?</h1>
-  <p>Kies een gebruikersnaam voor je profiel.</p>
-  <input id="username" maxlength="20" placeholder="Jouw gebruikersnaam">
-  <button onclick="saveName()">VERDER</button>
- </div>
-</section>
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="lion">🦁</div>
+        <h1>Hallo, <span id="playerName">leerling</span>!</h1>
+        <p>Klaar voor een nieuwe les Tigrinya?</p>
+        <button onclick="showPage('course')">Verder leren</button>
+      </div>
+      <div class="panel">
+        <h2>Jouw voortgang</h2>
+        <p>XP: <b id="homeXP">0</b></p>
+        <p>Voltooide lessen: <b id="homeLessons">0</b></p>
+      </div>
+    </section>
 
-<section id="avatarPage" class="page">
- <div class="card center">
-  <h1>Kies je avatar!</h1>
-  <p>Wie gaat samen met jou leren?</p>
-  <div class="avatars" id="avatarChoices"></div>
-  <button onclick="show('goalPage')">VERDER</button>
- </div>
-</section>
+    <section id="course" class="page">
+      <h1>🌱 Jouw leerpad</h1>
+      <p>Voltooi lessen om verder te gaan.</p>
+      <div id="courseList"></div>
+    </section>
 
-<section id="goalPage" class="page">
- <div class="card">
-  <h1>Wat is je dagelijkse doel?</h1>
-  <p>Kies hoeveel tijd je elke dag wilt oefenen.</p>
-  <div class="goal" onclick="chooseGoal(this,5)">🌱 5 minuten – Rustig</div>
-  <div class="goal" onclick="chooseGoal(this,10)">⭐ 10 minuten – Gewoon</div>
-  <div class="goal" onclick="chooseGoal(this,15)">🔥 15 minuten – Uitdagend</div>
-  <button onclick="finishSetup()">MIJN PROFIEL MAKEN</button>
- </div>
-</section>
+    <section id="lesson" class="page">
+      <div class="lesson-header">
+        <button onclick="showPage('course')">← Terug</button>
+        <span id="lessonProgress">Oefening 1/10</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+      <div id="exercise" class="panel"></div>
+      <div id="feedback"></div>
+      <button id="checkButton" onclick="checkAnswer()">Controleer</button>
+      <button id="nextButton" onclick="nextQuestion()" hidden>Verder</button>
+    </section>
 
-<section id="home" class="page">
- <div class="card center">
-  <div class="lion" id="homeAvatar">🦁</div>
-  <h1>Welkom, <span id="homeName"></span>!</h1>
-  <p>Klaar voor een nieuwe Tigrinya-les?</p>
-  <button onclick="show('course')">VERDER LEREN</button>
- </div>
- <div class="card">
-  <h2>Jouw vooruitgang</h2>
-  <div class="progress"><div id="homeProgress"></div></div>
-  <p id="progressText" class="center">0 lessen voltooid</p>
-  <p class="center">🎯 Dagelijks doel: <b id="homeGoal">10</b> minuten</p>
- </div>
- <div class="card center">
-  <h2>🔤 Leer het alfabet</h2>
-  <p>Ontdek de letters van het Tigrinya-schrift.</p>
-  <button onclick="show('alphabet')">LEER HET ALFABET</button>
- </div>
-</section>
+    <section id="alphabet" class="page">
+      <h1>🔤 Tigrinya-alfabet</h1>
+      <p>Ontdek enkele letters uit het Ge'ez-schrift.</p>
+      <div class="alphabet-grid" id="alphabetGrid"></div>
+    </section>
 
-<section id="course" class="page">
- <h1 class="center">Jouw leerpad 🌿</h1>
- <p class="small center">Voltooi lessen om verder te gaan.</p>
- <div id="units"></div>
-</section>
+    <section id="rewards" class="page">
+      <h1>🏆 Beloningen</h1>
+      <div class="panel">
+        <h2>Jouw XP</h2>
+        <p id="rewardXP">0 XP</p>
+        <h2>Prestaties</h2>
+        <p id="rewardLessons">Nog geen lessen voltooid.</p>
+      </div>
+    </section>
 
-<section id="alphabet" class="page">
- <div class="card">
-  <h1 class="center">Tigrinya-alfabet</h1>
-  <p class="center">Tik op een letter om de uitspraak te zien.</p>
-  <div class="grid" id="letters"></div>
-  <div class="card center">
-   <h1 id="letterBig">ሀ</h1>
-   <p id="letterInfo">Kies een letter.</p>
-  </div>
- </div>
-</section>
+    <section id="avatar" class="page">
+      <div id="avatarHost"></div>
+    </section>
+  </main>
 
-<section id="lesson" class="page">
- <div class="card">
-  <p class="center" id="questionNo">Vraag 1 van 10</p>
-  <div class="progress"><div id="lessonProgress"></div></div>
-  <div class="lion">🦁</div>
-  <h2 class="center" id="question"></h2>
-  <div id="answers"></div>
-  <p id="feedback" class="center"></p>
-  <button id="next" class="hidden" onclick="nextQuestion()">VERDER</button>
-  <button class="secondary" onclick="show('course')">STOP LES</button>
- </div>
-</section>
+  <nav class="bottom-nav">
+    <button onclick="showPage('home')">🏠<small>Home</small></button>
+    <button onclick="showPage('course')">📚<small>Leren</small></button>
+    <button onclick="showPage('alphabet')">🔤<small>Alfabet</small></button>
+    <button onclick="showPage('rewards')">🏆<small>Beloningen</small></button>
+    <button onclick="showPage('avatar')">🎨<small>Avatar</small></button>
+  </nav>
 
-<section id="result" class="page">
- <div class="card center">
-  <div class="lion">🦁🎉</div>
-  <h1>Goed gedaan!</h1>
-  <p id="resultText"></p>
-  <button onclick="show('course')">VERDER LEREN</button>
- </div>
-</section>
-
-<section id="rewards" class="page">
- <div class="card center">
-  <h1>🏆 Beloningen</h1>
-  <h2>⭐ <span id="rewardXP">0</span> XP</h2>
-  <p>Blijf leren om nieuwe badges te verdienen!</p>
-  <p>🥉 Eerste les: voltooi één les.</p>
-  <p>🌱 Doorzetter: voltooi vijf lessen.</p>
- </div>
-</section>
-
-<!-- NIEUWE AVATARSTUDIO -->
-<section id="avatarStudio" class="page">
- <div class="avatar-studio">
-  <h1>🎨 Mijn avatar</h1>
-  <p>Maak je eigen ZEMALINGO-personage!</p>
-
-  <div class="avatar-preview">
-   <svg class="avatar-art" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
-    <!-- Haar achteraan -->
-    <path id="avatarHairBack" d="M65 110 Q55 25 130 25 Q205 25 195 110 L190 190 L70 190Z" fill="#38251c"/>
-    <!-- Oren en hoofd -->
-    <circle id="avatarEar1" cx="77" cy="125" r="18" fill="#c98759"/>
-    <circle id="avatarEar2" cx="183" cy="125" r="18" fill="#c98759"/>
-    <rect id="avatarSkinNeck" x="108" y="185" width="44" height="48" rx="15" fill="#c98759"/>
-    <ellipse id="avatarSkin" cx="130" cy="125" rx="58" ry="72" fill="#c98759"/>
-    <!-- Haar vooraan -->
-    <path id="avatarHairFront" d="M73 105 Q65 40 130 43 Q195 40 187 105 Q160 72 130 83 Q100 72 73 105Z" fill="#38251c"/>
-    <!-- Ogen -->
-    <ellipse cx="108" cy="130" rx="5" ry="7" fill="#29221e"/>
-    <ellipse cx="152" cy="130" rx="5" ry="7" fill="#29221e"/>
-    <path d="M115 160 Q130 170 145 160" fill="none" stroke="#743e36" stroke-width="4" stroke-linecap="round"/>
-    <!-- Shirt -->
-    <path id="avatarShirt" d="M85 210 Q130 190 175 210 L215 290 L45 290Z" fill="#58b947"/>
-    <path d="M110 205 Q130 225 150 205" fill="none" stroke="#29452b" stroke-width="4"/>
-    <!-- Bril -->
-    <g id="avatarGlasses" style="display:none" fill="none" stroke="#263b2b" stroke-width="5">
-     <circle cx="108" cy="130" r="17"/>
-     <circle cx="152" cy="130" r="17"/>
-     <path d="M125 130 L135 130"/>
-    </g>
-    <!-- Hoed -->
-    <g id="avatarHat" style="display:none">
-     <path d="M65 65 Q130 -5 195 65Z" fill="#e8b933" stroke="#9d7421" stroke-width="4"/>
-     <path d="M55 68 Q130 48 205 68" fill="none" stroke="#9d7421" stroke-width="9"/>
-    </g>
-   </svg>
-  </div>
-
-  <div class="avatar-heading">Huidskleur</div>
-  <div class="avatar-options">
-   <button class="color" style="background:#f1c49b" onclick="avatarSkin('#f1c49b')"></button>
-   <button class="color" style="background:#c98759" onclick="avatarSkin('#c98759')"></button>
-   <button class="color" style="background:#985b3d" onclick="avatarSkin('#985b3d')"></button>
-   <button class="color" style="background:#633b2c" onclick="avatarSkin('#633b2c')"></button>
-  </div>
-
-  <div class="avatar-heading">Haarkleur</div>
-  <div class="avatar-options">
-   <button class="color" style="background:#38251c" onclick="avatarHair('#38251c')"></button>
-   <button class="color" style="background:#8b4b24" onclick="avatarHair('#8b4b24')"></button>
-   <button class="color" style="background:#d9a441" onclick="avatarHair('#d9a441')"></button>
-   <button class="color" style="background:#252525" onclick="avatarHair('#252525')"></button>
-  </div>
-
-  <div class="avatar-heading">Kapsel</div>
-  <div class="avatar-options">
-   <button class="secondary" onclick="avatarCut(1)">Kort</button>
-   <button class="secondary" onclick="avatarCut(2)">Krullen</button>
-   <button class="secondary" onclick="avatarCut(3)">Lang</button>
-  </div>
-
-  <div class="avatar-heading">Kleding</div>
-  <div class="avatar-options">
-   <button class="color" style="background:#58b947" onclick="avatarClothes('#58b947')"></button>
-   <button class="color" style="background:#e8b933" onclick="avatarClothes('#e8b933')"></button>
-   <button class="color" style="background:#4389c7" onclick="avatarClothes('#4389c7')"></button>
-   <button class="color" style="background:#a65bb5" onclick="avatarClothes('#a65bb5')"></button>
-   <button class="color" style="background:#e36b6b" onclick="avatarClothes('#e36b6b')"></button>
-  </div>
-
-  <div class="avatar-heading">Accessoires</div>
-  <div class="avatar-options">
-   <button class="secondary" onclick="avatarToggle('avatarHat')">🎩 Hoed</button>
-   <button class="secondary" onclick="avatarToggle('avatarGlasses')">👓 Bril</button>
-  </div>
-
-  <button class="avatar-save" onclick="saveZemaAvatar()">💾 AVATAR OPSLAAN</button>
-  <p class="small">Je aanpassingen worden op dit apparaat bewaard.</p>
- </div>
-</section>
-</main>
-
-<nav class="nav hidden" id="navigation">
- <button onclick="show('home')">🏠<br>Home</button>
- <button onclick="show('course')">📚<br>Leren</button>
- <button onclick="show('alphabet')">🔤<br>Alfabet</button>
- <button onclick="show('rewards')">🏆<br>Beloningen</button>
- <button onclick="show('avatarStudio')">👤<br>Avatar</button>
-</nav>
-
-<script>
-const $=id=>document.getElementById(id);
-const pages=["welcome","namePage","avatarPage","goalPage","home","course","alphabet","lesson","result","rewards","avatarStudio"];
-let profile=JSON.parse(localStorage.getItem("zemaProfile")||"null");
-let xp=Number(localStorage.getItem("zemaXP")||0);
-let completed=Number(localStorage.getItem("zemaDone")||0);
-let avatar="🦁",goal=10,lesson=1,index=0,score=0,answered=false;
-
-const words=[
- ["Selam","ሰላም","Hallo",["Hallo","Water","Huis"]],
- ["Mai","ማይ","Water",["Koffie","Water","Moeder"]],
- ["Bet","ቤት","Huis",["Huis","Vader","Hallo"]],
- ["Buna","ቡን","Koffie",["Water","Koffie","Ja"]],
- ["Ab","ኣቦ","Vader",["Moeder","Vader","Goed"]],
- ["Ade","ኣደ","Moeder",["Moeder","Dank je","Huis"]],
- ["Dehan","ደሓን","Goed",["Goed","Water","Koffie"]],
- ["Yekenyeley","የቐንየለይ","Dank je",["Hallo","Dank je","Ja"]],
- ["Kemey","ከመይ","Hoe",["Hoe","Vader","Huis"]],
- ["Ewe","እወ","Ja",["Nee","Hallo","Ja"]]
-];
-
-const alphabet=[
- ["ሀ","ha"],["ሁ","hu"],["ሂ","hi"],["ሃ","haa"],["ሄ","he"],["ህ","hə"],["ሆ","ho"],
- ["ለ","le"],["ሉ","lu"],["ሊ","li"],["ላ","la"],["ሌ","lee"],["ል","lə"],["ሎ","lo"],
- ["መ","me"],["ሙ","mu"],["ሚ","mi"],["ማ","ma"],["ሜ","mee"],["ም","mə"],["ሞ","mo"],
- ["ሰ","se"],["ሱ","su"],["ሲ","si"],["ሳ","sa"],["ሴ","see"],["ስ","sə"],["ሶ","so"],
- ["ቀ","qe"],["ቁ","qu"],["ቂ","qi"],["ቃ","qa"],["ተ","te"],["ቱ","tu"],["ቲ","ti"],["ታ","ta"],
- ["ነ","ne"],["ኑ","nu"],["ኒ","ni"],["ና","na"]
-];
-
-function saveProfile(){
- localStorage.setItem("zemaProfile",JSON.stringify(profile));
-}
-function show(id){
- pages.forEach(p=>$(p).classList.remove("active"));
- $(id).classList.add("active");
- $("navigation").classList.toggle("hidden",["welcome","namePage","avatarPage","goalPage"].includes(id));
- update();
-}
-function saveName(){
- let name=$("username").value.trim();
- if(!name){alert("Vul eerst een gebruikersnaam in.");return;}
- profile={name:name,avatar:avatar,goal:goal};
- saveProfile();show("avatarPage");
-}
-function chooseAvatar(a){
- avatar=a;
- document.querySelectorAll(".avatar").forEach(b=>b.classList.toggle("selected",b.textContent===a));
-}
-function makeAvatars(){
- let choices=["🦁","🐼","🐱","🐸","🐻","🦊","🐯","🐰"];
- $("avatarChoices").innerHTML=choices.map(a=>`<button class="avatar ${a===avatar?"selected":""}" onclick="chooseAvatar('${a}')">${a}</button>`).join("");
-}
-function chooseGoal(el,n){
- goal=n;
- document.querySelectorAll(".goal").forEach(x=>x.classList.remove("selected"));
- el.classList.add("selected");
-}
-function finishSetup(){
- profile.avatar=avatar;profile.goal=goal;saveProfile();
- $("homeName").textContent=profile.name;
- $("homeAvatar").textContent=avatar;
- show("home");
-}
-function update(){
- $("xp").textContent=xp;$("rewardXP").textContent=xp;
- $("homeProgress").style.width=(completed/40*100)+"%";
- $("progressText").textContent=completed+" lessen voltooid";
- $("homeGoal").textContent=profile?.goal||goal;
-}
-function makeUnits(){
- let html="";
- for(let u=1;u<=10;u++){
-  html+=`<div class="unit">🌱 EENHEID ${u}</div>`;
-  html+='<div class="path">';
-  for(let l=1;l<=4;l++){
-   let n=(u-1)*4+l,open=n<=completed+1;
-   html+=`<button class="node ${open?"":"locked"}" ${open?"":"disabled"} onclick="startLesson(${n})">${n<=completed?"✓":open?"★":"🔒"}</button>`;
-  }
-  html+='</div>';
- }
- $("units").innerHTML=html;
-}
-function makeAlphabet(){
- $("letters").innerHTML=alphabet.map((a,i)=>`<div class="letter" onclick="chooseLetter(${i})"><strong>${a[0]}</strong><span>${a[1]}</span></div>`).join("");
-}
-function chooseLetter(i){
- $("letterBig").textContent=alphabet[i][0];
- $("letterInfo").textContent="Uitspraak: "+alphabet[i][1];
-}
-function startLesson(n){lesson=n;index=0;score=0;show("lesson");showQuestion();}
-function showQuestion(){
- answered=false;let w=words[index%words.length];
- $("questionNo").textContent="Vraag "+(index+1)+" van 10";
- $("lessonProgress").style.width=(index*10)+"%";
- $("question").textContent="Wat betekent "+w[0]+" ("+w[1]+")?";
- $("feedback").textContent="";$("next").classList.add("hidden");
- $("answers").innerHTML=w[3].map((o,i)=>`<button class="secondary" onclick="answer(${i})">${o}</button>`).join("");
-}
-function answer(i){
- if(answered)return;answered=true;
- let w=words[index%words.length];
- if(w[3][i]===w[2]){score++;xp+=10;$("feedback").textContent="🎉 Goed gedaan! +10 XP";}
- else $("feedback").textContent="Het juiste antwoord is: "+w[2];
- localStorage.setItem("zemaXP",xp);$("next").classList.remove("hidden");update();
-}
-function nextQuestion(){
- index++;
- if(index===10){
-  if(lesson===completed+1){completed=lesson;localStorage.setItem("zemaDone",completed);}
-  $("resultText").textContent="Je behaalde "+score+" op 10!";
-  makeUnits();show("result");
- }else showQuestion();
-}
-
-/* AVATARSTUDIO FUNCTIES */
-let avatarData={
- skin:"#c98759",
- hair:"#38251c",
- shirt:"#58b947",
- cut:1,
- hat:false,
- glasses:false
-};
-
-function avatarSkin(color){
- avatarData.skin=color;
- $("avatarSkin").setAttribute("fill",color);
- $("avatarSkinNeck").setAttribute("fill",color);
- $("avatarEar1").setAttribute("fill",color);
- $("avatarEar2").setAttribute("fill",color);
-}
-function avatarHair(color){
- avatarData.hair=color;
- $("avatarHairBack").setAttribute("fill",color);
- $("avatarHairFront").setAttribute("fill",color);
-}
-function avatarClothes(color){
- avatarData.shirt=color;
- $("avatarShirt").setAttribute("fill",color);
-}
-function avatarCut(n){
- avatarData.cut=n;
- const cuts={
-  1:["M65 110 Q55 25 130 25 Q205 25 195 110 L190 190 L70 190Z","M73 105 Q65 40 130 43 Q195 40 187 105 Q160 72 130 83 Q100 72 73 105Z"],
-  2:["M65 110 Q45 20 130 25 Q215 20 195 110 Q220 150 190 190 L70 190 Q40 150 65 110Z","M65 105 Q60 35 130 43 Q200 35 195 105 Q175 75 160 85 Q130 65 100 85 Q80 75 65 105Z"],
-  3:["M65 105 Q55 25 130 25 Q205 25 195 105 L205 245 L55 245Z","M73 105 Q65 40 130 43 Q195 40 187 105 Q160 72 130 83 Q100 72 73 105Z"]
- };
- $("avatarHairBack").setAttribute("d",cuts[n][0]);
- $("avatarHairFront").setAttribute("d",cuts[n][1]);
-}
-function avatarToggle(id){
- avatarData[id==="avatarHat"?"hat":"glasses"]=!avatarData[id==="avatarHat"?"hat":"glasses"];
- $(id).style.display=$(id).style.display==="none"?"block":"none";
-}
-function saveZemaAvatar(){
- localStorage.setItem("zemalingoInAppAvatar",JSON.stringify(avatarData));
- alert("Je avatar is opgeslagen! 🎉");
-}
-function loadZemaAvatar(){
- let saved=localStorage.getItem("zemalingoInAppAvatar");
- if(!saved)return;
- try{
-  avatarData=JSON.parse(saved);
-  avatarSkin(avatarData.skin);
-  avatarHair(avatarData.hair);
-  avatarClothes(avatarData.shirt);
-  avatarCut(avatarData.cut||1);
-  $("avatarHat").style.display=avatarData.hat?"block":"none";
-  $("avatarGlasses").style.display=avatarData.glasses?"block":"none";
- }catch(e){}
-}
-
-makeAvatars();makeAlphabet();makeUnits();
-loadZemaAvatar();
-
-if(profile){
- $("homeName").textContent=profile.name;
- $("homeAvatar").textContent=profile.avatar;
- show("home");
-}else show("welcome");
-</script>
+  <script src="script.js"></script>
+  <script src="avatar.js"></script>
 </body>
 </html>
